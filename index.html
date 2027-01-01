@@ -407,7 +407,7 @@ if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 $('#intro').addEventListener('click',()=>root.classList.add('skip'));
 // Contact form. Web3Forms mails each message to the inbox that owns FORM_KEY (the key is public by design).
 // With no key, the form hands the visitor a ready message in Gmail instead.
-const FORM_KEY='',INBOX='sabryalaa736@gmail.com',form=$('#f'),need=['fname','femail','fmsg'].map(i=>document.getElementById(i));
+const FORM_KEY='4d50f2b6-c812-40a5-a7ca-86c7e19d48e7',INBOX='sabryalaa736@gmail.com',form=$('#f'),need=['fname','femail','fmsg'].map(i=>document.getElementById(i));
 const fill=()=>form.style.setProperty('--f',need.filter(e=>e.value.trim()&&e.checkValidity()).length/3);
 form.addEventListener('input',()=>{form.classList.remove('sent');fill()});fill();
 const note=(en,ar,link)=>{const p=$('#st');p.textContent=lang==='ar'?ar:en;if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent=lang==='ar'?'افتحها في Gmail':'Open it in Gmail';p.append(' ',a)}};
