@@ -71,12 +71,18 @@ header{position:fixed;inset:14px 0 auto;z-index:50;padding-inline:var(--pad)}
 .bar nav{display:flex;gap:clamp(14px,1.6vw,24px);white-space:nowrap;font-size:15px}.bar nav a{padding:10px 0;border-bottom:2px solid transparent}.bar nav a:hover,.bar nav a.now{border-color:var(--pink)}
 .tools{display:flex;align-items:center;gap:4px}.tools button{min-width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px}.tools button:hover{background:var(--bg2)}
 .tools .go{background:var(--ink);color:var(--bg);border-radius:99px;padding:10px 20px;font-weight:600;font-size:15px;white-space:nowrap}
-@media(max-width:1080px){.bar nav{display:none}}@media(max-width:420px){.brand span{display:none}}
+.only{display:none}#menu{display:none}.bar{position:relative}
+/* Phones and small tablets: the section links open from a menu button */
+@media(max-width:1080px){#menu{display:grid}#menu i{grid-area:1/1;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1)}#menu i:first-child{transform:translateY(-4px)}#menu i:last-child{transform:translateY(4px)}[aria-expanded=true]#menu i:first-child{transform:rotate(45deg)}[aria-expanded=true]#menu i:last-child{transform:rotate(-45deg)}
+.bar nav{position:absolute;inset:calc(100% + 10px) 0 auto;flex-direction:column;gap:0;padding:12px 22px 20px;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 70px #0005;max-height:calc(100dvh - 110px);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-14px) scale(.98);transform-origin:50% 0;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.bar.open nav{visibility:visible;opacity:1;transform:none;transition-delay:0s}.bar.open{background:var(--card);border-color:var(--line)}
+.bar nav a{font-size:19px;font-weight:600;padding:11px 2px;border-bottom:1px solid var(--line)}.bar nav a.now{color:var(--pinkt);border-color:var(--line)}.only{display:block}.bar nav a.ask{margin-top:16px;background:var(--pinkt);color:#fff;border:0;border-radius:99px;text-align:center;padding:13px}[data-theme=dark] .bar nav a.ask{color:#1c0510}}
+@media(max-width:480px){.tools .go{display:none}}@media(max-width:340px){.brand span{display:none}}
 </style>
 <header><div class="bar" id="bar">
   <a class="brand" href="#top" aria-label="Sabry Alaa"><svg viewBox="0 0 38 26" fill="none" aria-hidden="true"><path d="M6 20C18 20 20 6 32 6" stroke="currentColor" stroke-width="3"/><circle cx="6" cy="20" r="5" fill="currentColor"/><circle cx="32" cy="6" r="5" fill="#ea3f6a"/></svg><span data-ar="صبري علاء">Sabry Alaa</span></a>
-  <nav aria-label="Sections"><a href="#projects" data-ar="المشاريع">Projects</a><a href="#about" data-ar="عني">About</a><a href="#services" data-ar="الخدمات">Services</a><a href="#journey" data-ar="المسار">Journey</a><a href="#learning" data-ar="بذاكر دلوقتي">Learning</a><a href="#more" data-ar="أعمال أخرى">More work</a><a href="#certs" data-ar="الشهادات">Certificates</a></nav>
-  <div class="tools"><button id="lang" aria-label="Switch language">ع</button><button id="theme" aria-label="Switch theme"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><a class="go" href="#contact" data-ar="ابدأ مشروعك">Start a project</a></div>
+  <nav id="nav" aria-label="Sections"><a href="#projects" data-ar="المشاريع">Projects</a><a href="#about" data-ar="عني">About</a><a href="#services" data-ar="الخدمات">Services</a><a href="#journey" data-ar="المسار">Journey</a><a href="#learning" data-ar="بذاكر دلوقتي">Learning</a><a href="#more" data-ar="أعمال أخرى">More work</a><a href="#certs" data-ar="الشهادات">Certificates</a><a class="only" href="#events" data-ar="إيفنتات حضرتها">Events</a><a class="only ask" href="#contact" data-ar="ابدأ مشروعك">Start a project</a></nav>
+  <div class="tools"><button id="lang" aria-label="Switch language">ع</button><button id="theme" aria-label="Switch theme"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><a class="go" href="#contact" data-ar="ابدأ مشروعك">Start a project</a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div>
 </div></header>
 
 <main id="top">
@@ -208,7 +214,7 @@ header{position:fixed;inset:14px 0 auto;z-index:50;padding-inline:var(--pad)}
 <style>
 details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;font-size:clamp(22px,2.7vw,34px);font-weight:500;line-height:1.25}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:36px;line-height:1;color:var(--pinkt)}details[open] summary::after{content:"–"}
 details div{padding:0 0 26px;max-width:66ch;color:var(--mute)}details a{color:var(--pinkt);font-weight:600;display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:4px}details small{font-size:15px;display:block;margin-top:6px;color:var(--ink)}
-#certs{background:var(--bg2)}.ct a{position:relative}@media(hover:hover){.ct:hover li:not(:hover) a{opacity:.35}}.ct a{transition:padding .35s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s}
+#certs{background:var(--bg2)}.touch{display:none}@media(hover:none){.touch{display:inline}.mouse{display:none}}.ct a{position:relative}@media(hover:hover){.ct:hover li:not(:hover) a{opacity:.35}}.ct a{transition:padding .35s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s}
 .ct .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);justify-self:end;transition:background .3s,color .3s,transform .4s}.ct .ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}.ct a:hover .ico{background:var(--pinkt);color:#fff;transform:rotate(45deg)}[data-theme=dark] .ct a:hover .ico{color:#1c0510}
 /* Certificate preview: follows the pointer on a computer, opens under the row on a phone */
 .peek{display:grid;align-content:space-between;aspect-ratio:1.414;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#12595a,#0a2f30);color:#fff;padding:24px;position:relative}
@@ -234,7 +240,7 @@ details div{padding:0 0 26px;max-width:66ch;color:var(--mute)}details a{color:va
 <section id="learning"><div class="wrap"><div class="head rise"><h2 data-ar="بذاكر &lt;em&gt;دلوقتي&lt;/em&gt;">Learning <em>now</em></h2><p data-ar="خطتي من ديسمبر 2026 لفبراير 2027. افتح أي مسار تشوف محتواه.">My plan from December 2026 to February 2027. Open a track to see what's in it.</p></div><div class="lr" id="lr"></div></div></section>
 
 <section id="more"><div class="wrap"><div class="head rise"><h2 data-ar="أعمال &lt;em&gt;أخرى&lt;/em&gt;">More <em>work</em></h2><p data-ar="شغل عملاء ومشاريع تعلم آلة.">Client systems and machine learning projects.</p></div><div id="morelist"></div></div></section>
-<section id="certs"><div class="wrap"><div class="head rise"><h2 data-ar="&lt;em&gt;الشهادات&lt;/em&gt;">Certificates</h2><p data-ar="عدّي على أي شهادة تشوفها، ودوس عليها تفتح بوستها على LinkedIn.">Point at a certificate to preview it. Open it for the LinkedIn post.</p></div><ul class="ct" id="ct"></ul><div id="float" aria-hidden="true"></div></div></section>
+<section id="certs"><div class="wrap"><div class="head rise"><h2 data-ar="&lt;em&gt;الشهادات&lt;/em&gt;">Certificates</h2><p><span class="mouse" data-ar="عدّي على أي شهادة تشوفها، ودوس عليها تفتح بوستها على LinkedIn.">Point at a certificate to preview it. Open it for the LinkedIn post.</span><span class="touch" data-ar="دوس على أي شهادة تشوفها، وتحتها لينك بوستها على LinkedIn.">Tap a certificate to see it, with a link to its LinkedIn post.</span></p></div><ul class="ct" id="ct"></ul><div id="float" aria-hidden="true"></div></div></section>
 
 <style>
 #contact{background:var(--teal);color:#fff;position:relative;overflow:clip}#contact .head p{color:#d5ebe4}#contact .wrap{position:relative}
@@ -250,7 +256,7 @@ form{background:var(--card);color:var(--ink);border-radius:32px;padding:clamp(22
 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:9px}legend{padding:0;margin-bottom:12px;color:var(--mute);font-size:16px}fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}fieldset span{display:block;border:1px solid var(--line);border-radius:99px;padding:10px 19px;font-size:16px;font-weight:600;transition:background .25s,color .25s}fieldset label:hover span{border-color:var(--pink)}fieldset :checked+span{background:var(--ink);color:var(--bg)}fieldset :focus-visible+span{outline:3px solid var(--pink);outline-offset:3px}
 form .btn{justify-content:center;min-height:60px;font-size:18px}form .btn[disabled]{opacity:.65;cursor:progress}#st{font-size:16px;color:var(--mute)}#st a{color:var(--pinkt);font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 0}.hp{position:absolute;left:-9999px}
 @media(max-width:900px){.cn{grid-template-columns:minmax(0,1fr)}form{order:-1}}@media(max-width:560px){.two2{grid-template-columns:minmax(0,1fr)}}
-footer{background:#0a3232;color:#fff;padding:52px 0 0;overflow:hidden}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}footer a{padding:8px 0;text-decoration:underline;text-underline-offset:4px}.big{font-size:23vw;line-height:.8;letter-spacing:-.06em;font-weight:700;text-align:center;color:var(--mint);margin-top:44px;white-space:nowrap;translate:0 9%}[dir=rtl] .big{letter-spacing:0;font-size:17vw;line-height:1.25}
+footer{background:#0a3232;color:#fff;padding:52px 0 0;overflow:hidden}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}footer a{padding:8px 0;text-decoration:underline;text-underline-offset:4px}.big{font-size:21vw;line-height:.8;letter-spacing:-.06em;font-weight:700;text-align:center;color:var(--mint);margin-top:44px;white-space:nowrap;translate:0 9%}[dir=rtl] .big{letter-spacing:0;font-size:17vw;line-height:1.25}
 @media(max-width:860px){.cn{grid-template-columns:1fr}}
 </style>
 <style>
@@ -374,6 +380,12 @@ $('#theme').addEventListener('click',()=>{const v=root.dataset.theme==='dark'?'l
 if(window.claude?.use)$('.cv').addEventListener('click',async e=>{e.preventDefault();try{const [d,f]=await Promise.all([claude.use('downloads'),fetch('Sabry_Mohamed_CV.pdf')]);if(d&&f.ok)await d.save({filename:'Sabry_Mohamed_CV.pdf',data:await f.blob()})}catch{}});
 // Section links scroll without writing #section in the address, so a refresh has nothing to jump to
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const to=$(a.getAttribute('href'));if(!to)return;e.preventDefault();if(to.id==='top')scrollTo({top:0});else to.scrollIntoView();to.tabIndex=-1;to.focus({preventScroll:true})});
+// Phone menu: closes on a choice, a tap outside, Escape, or a wider screen
+const menu=open=>{$('#bar').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)};
+$('#menu').addEventListener('click',()=>menu(!$('#bar').classList.contains('open')));
+document.addEventListener('click',e=>{if(e.target.closest('.bar nav a')||!e.target.closest('#bar'))menu(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bar').classList.contains('open')){menu(false);$('#menu').focus()}});
+matchMedia('(min-width:1081px)').addEventListener('change',()=>menu(false));
 const links=$$('.bar nav a');
 const onScroll=()=>{$('#bar').classList.toggle('on',scrollY>40);let now='';links.forEach(a=>{if($(a.getAttribute('href')).getBoundingClientRect().top<innerHeight*.4)now=a.hash});links.forEach(a=>a.classList.toggle('now',a.hash===now))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
