@@ -277,7 +277,7 @@ footer{background:#0a3232;color:#fff;padding:52px 0 0;overflow:hidden}footer .wr
   </div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Sabry Mohamed Alaa El-Din</span><a href="#top" data-ar="لفوق">Back to top</a></div><div class="big" aria-hidden="true" data-ar="صبري علاء">Sabry Alaa</div></footer>
+<footer><div class="wrap"><span>© 2027 Sabry Mohamed Alaa El-Din</span><a href="#top" data-ar="لفوق">Back to top</a></div><div class="big" aria-hidden="true" data-ar="صبري علاء">Sabry Alaa</div></footer>
 
 <script>
 {
@@ -405,9 +405,9 @@ if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  $$('.btn,.go').forEach(b=>{b.addEventListener('pointermove',e=>{const q=b.getBoundingClientRect();b.style.setProperty('--bx',(e.clientX-q.left-q.width/2)*.18+'px');b.style.setProperty('--by',(e.clientY-q.top-q.height/2)*.28+'px')});b.addEventListener('pointerleave',()=>{b.style.setProperty('--bx','0px');b.style.setProperty('--by','0px')})});
 }
 $('#intro').addEventListener('click',()=>root.classList.add('skip'));
-// Contact form. Once the site is on its own address, FormSubmit mails each message to INBOX.
-// The first message ever sent asks INBOX to confirm; press Activate in that email once.
-const INBOX='sabryalaa736@gmail.com',form=$('#f'),need=['fname','femail','fmsg'].map(i=>document.getElementById(i));
+// Contact form. Web3Forms mails each message to the inbox that owns FORM_KEY (the key is public by design).
+// With no key, the form hands the visitor a ready message in Gmail instead.
+const FORM_KEY='',INBOX='sabryalaa736@gmail.com',form=$('#f'),need=['fname','femail','fmsg'].map(i=>document.getElementById(i));
 const fill=()=>form.style.setProperty('--f',need.filter(e=>e.value.trim()&&e.checkValidity()).length/3);
 form.addEventListener('input',()=>{form.classList.remove('sent');fill()});fill();
 const note=(en,ar,link)=>{const p=$('#st');p.textContent=lang==='ar'?ar:en;if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent=lang==='ar'?'افتحها في Gmail':'Open it in Gmail';p.append(' ',a)}};
@@ -415,9 +415,10 @@ form.addEventListener('submit',async e=>{e.preventDefault();if($('#fhoney').valu
  const [name,email,message]=need.map(x=>x.value.trim()),kind=form.querySelector('[name=kind]:checked')?.value||'Not chosen',subject=`New project from ${name}: ${kind}`;
  const gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+INBOX+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(`${message}\n\n${name}\n${email}`);
  if(window.claude?.use||!location.protocol.startsWith('http'))return note('Direct sending starts when the site is on its own address. Your message is ready.','الإرسال المباشر بيشتغل لما الموقع يترفع على لينك خاص بيه. رسالتك جاهزة.',gmail);
+ if(!FORM_KEY)return note('Your message is ready. One more tap sends it.','رسالتك جاهزة. فاضل دوسة واحدة عشان تتبعت.',gmail);
  const b=$('#send');b.disabled=true;form.classList.add('busy');note('Sending...','بيتبعت...');
- try{const q=await fetch('https://formsubmit.co/ajax/'+INBOX,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name,email,project:kind,message,_subject:subject,_template:'table'})}),d=await q.json();
-  if(!q.ok||String(d.success)!=='true')throw 0;
+ try{const q=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject,from_name:'Portfolio',replyto:email,name,email,project:kind,message})}),d=await q.json();
+  if(!q.ok||d.success!==true)throw 0;
   form.reset();form.classList.add('sent');form.style.setProperty('--f',1);note('Sent. I will reply to your email.','اتبعتت. هرد عليك على إيميلك.')}
  catch{note('It did not go through. Your message is still here.','الرسالة ما اتبعتتش، ولسه موجودة هنا.',gmail)}
  b.disabled=false;form.classList.remove('busy')});

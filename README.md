@@ -12,8 +12,8 @@ One page in plain HTML, CSS and JavaScript, built with AI coding tools. No build
 | CV | Replace `Sabry_Mohamed_CV.pdf`, same name |
 | Certificate pictures | `img/certs` |
 | Event pictures | `img/events` |
-| Inbox for the contact form | `INBOX` in `index.html` |
+| Contact form | `FORM_KEY` and `INBOX` in `index.html` |
 
-The contact form sends through FormSubmit. The first message triggers an activation email that has to be confirmed once.
+The contact form sends through Web3Forms. Paste the access key into `FORM_KEY` in `index.html`; the key is public by design and only delivers to its owner.
 
 Brand icons come from Simple Icons and belong to their owners.
