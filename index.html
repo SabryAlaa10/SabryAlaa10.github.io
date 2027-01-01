@@ -327,7 +327,7 @@ $('#ev').innerHTML=[
  ['cognitionx','CognitionX Egypt',['3 August 2026','3 أغسطس 2026'],['AI conference, hosted at Microsoft','مؤتمر ذكاء اصطناعي في مقر Microsoft'],['Certificate of attendance','شهادة حضور']],
  ['n8n-egypt','n8n in Egypt',['Summer 2026','صيف 2026'],['Tech event for the n8n community','إيفنت تقني لمجتمع n8n'],['Attendee','حضور']],
  ['nti','NTI Job Fair',['Early 2026','أوائل 2026'],['National Telecommunication Institute, where I met recruiters and engineers','المعهد القومي للاتصالات، وقابلت فيه شركات ومهندسين'],['Attendee','حضور']]
-].map(e=>`<li><article><div class="im"><img src="img/events/${e[0]}.${e[0]==='github'?'svg':'webp'}" alt="${e[1]}"${e[0]==='fdc'?' style="object-position:90% 50%"':''} loading="lazy"></div><div class="tx"><time>${t(...e[2])}</time><h3><bdi>${e[1]}</bdi></h3><p>${t(...e[3])}</p><p class="role">${t(...e[4])}</p></div></article></li>`).join('');
+].map(e=>`<li><article><div class="im"><img src="img/events/${e[0]}.webp" alt="${e[1]}"${e[0]==='fdc'?' style="object-position:90% 50%"':''} loading="lazy"></div><div class="tx"><time>${t(...e[2])}</time><h3><bdi>${e[1]}</bdi></h3><p>${t(...e[3])}</p><p class="role">${t(...e[4])}</p></div></article></li>`).join('');
 const L='https://www.linkedin.com/posts/sabry-mohmmed';
 // To show a real certificate, save its picture as img/certs/NAME.webp and add ['NAME', width, height] as a fifth value.
 const certs=[
