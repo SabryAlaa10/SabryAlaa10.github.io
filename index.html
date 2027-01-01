@@ -129,7 +129,7 @@ header{position:fixed;inset:14px 0 auto;z-index:50;padding-inline:var(--pad)}
   </div>
   <div class="under">
     <div><h2>AI Automation Engineer</h2><p class="sub2"><bdi>Agentic AI, RAG &amp; n8n</bdi></p><p data-ar="ببني أنظمة RAG ووكلاء ذكاء اصطناعي وأتمتة على n8n، تشتغل مع ناس حقيقية مش مجرد ديمو. طالب علوم حاسب وذكاء اصطناعي بجامعة الصالحية الجديدة.">I build RAG systems, AI agents and n8n automations that hold up with real users. Computer Science &amp; AI student at El Saleheya El Gadida University.</p></div>
-    <div class="act"><a class="btn" href="#projects" data-ar="شوف المشاريع">See the projects</a><ul><li><a class="cv" href="Sabry_Mohamed_CV.pdf" download data-ar="تحميل الـ CV">Download CV</a></li><li><a href="https://github.com/SabryAlaa10">GitHub</a></li><li><a href="https://www.linkedin.com/in/sabry-mohmmed">LinkedIn</a></li><li><a href="https://wa.me/message/6TS7SGM5B7U6K1" data-ar="واتساب">WhatsApp</a></li></ul></div>
+    <div class="act"><a class="btn" href="#projects" data-ar="شوف المشاريع">See the projects</a><ul><li><a class="cv" data-goatcounter-click="cv-download" href="Sabry_Mohamed_CV.pdf" download data-ar="تحميل الـ CV">Download CV</a></li><li><a href="https://github.com/SabryAlaa10">GitHub</a></li><li><a href="https://www.linkedin.com/in/sabry-mohmmed">LinkedIn</a></li><li><a data-goatcounter-click="whatsapp-click" href="https://wa.me/message/6TS7SGM5B7U6K1" data-ar="واتساب">WhatsApp</a></li></ul></div>
   </div>
 </div></div>
 
@@ -419,7 +419,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if($('#fhoney').valu
  const b=$('#send');b.disabled=true;form.classList.add('busy');note('Sending...','بيتبعت...');
  try{const q=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject,from_name:'Portfolio',replyto:email,name,email,project:kind,message})}),d=await q.json();
   if(!q.ok||d.success!==true)throw 0;
-  form.reset();form.classList.add('sent');form.style.setProperty('--f',1);note('Sent. I will reply to your email.','اتبعتت. هرد عليك على إيميلك.')}
+  form.reset();form.classList.add('sent');try{window.goatcounter?.count({path:'form-sent',title:'Contact form sent',event:true})}catch{}form.style.setProperty('--f',1);note('Sent. I will reply to your email.','اتبعتت. هرد عليك على إيميلك.')}
  catch{note('It did not go through. Your message is still here.','الرسالة ما اتبعتتش، ولسه موجودة هنا.',gmail)}
  b.disabled=false;form.classList.remove('busy')});
 
@@ -451,5 +451,7 @@ if(fine&&!still)$$('.tiles li,.shot,.ev article').forEach(e=>{const k=e.matches(
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- Visitor counter: https://sabryalaa.goatcounter.com (no cookies) -->
+<script data-goatcounter="https://sabryalaa.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

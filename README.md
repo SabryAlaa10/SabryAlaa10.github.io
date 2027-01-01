@@ -17,3 +17,5 @@ One page in plain HTML, CSS and JavaScript, built with AI coding tools. No build
 The contact form sends through Web3Forms. Paste the access key into `FORM_KEY` in `index.html`; the key is public by design and only delivers to its owner.
 
 Brand icons come from Simple Icons and belong to their owners.
+
+Visits are counted with GoatCounter, without cookies. Dashboard: https://sabryalaa.goatcounter.com
